@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Impressão Rápida - Agendamento</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f9f9f9; padding: 20px; }
+    .container { max-width: 600px; margin: auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0px 0px 10px rgba(0,0,0,0.1); }
+    h1, h2 { text-align: center; }
+    table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+    table, th, td { border: 1px solid #ddd; }
+    th, td { padding: 8px; text-align: left; }
+    label { display: block; margin-top: 10px; }
+    input, select, button { width: 100%; margin-top: 5px; padding: 8px; }
+    button { background-color: #28a745; color: white; border: none; cursor: pointer; border-radius: 4px; }
+    button:hover { background-color: #218838; }
+    .success { color: green; margin-top: 10px; }
+    .error { color: red; margin-top: 10px;}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Impressão Rápida</h1>
+    <h2>Serviços e Preços</h2>
+    <table>
+      <tr><th>Serviço</th><th>Preço por página</th><th>Duração estimada</th><th>Descrição</th></tr>
+      <tr><td>Xerox (preto e branco)</td><td>R$ 2,00</td><td>10 minutos</td><td>Cópias simples em preto e branco</td></tr>
+      <tr><td>Impressão comum</td><td>R$ 2,50</td><td>10 minutos</td><td>Impressão de arquivos enviados pelo cliente ou via pen drive</td></tr>
+    </table>
+    <p>⚠️ Observação: O valor é cobrado por unidade (página). Exemplo: 3 páginas de impressão comum = R$ 7,50.</p>
+
+    <h2>Horário de Atendimento</h2>
+    <p>Terça a Sábado<br>Das 08:00 às 21:00</p>
+
+    <h2>Agendamento</h2>
+    <form id="form-agendamento">
+      <label>Seu nome:</label>
+      <input type="text" name="nome" required>
+
+      <label>Serviço:</label>
+      <select name="servico" required>
+        <option value="">Selecione...</option>
+        <option value="Xerox (preto e branco)">Xerox (preto e branco)</option>
+        <option value="Impressão comum">Impressão comum</option>
+      </select>
+
+      <label>Quantidade de páginas:</label>
+      <input type="number" name="quantidade" min="1" required>
+
+      <label>Data do agendamento:</label>
+      <input type="date" name="data" required>
+
+      <label>Horário:</label>
+      <input type="time" name="horario" required>
+
+      <label>WhatsApp ou E-mail:</label>
+      <input type="text" name="contato" placeholder="Ex: WhatsApp: 719XXXXXXX ou email@example.com" required>
+
+      <label>Forma de pagamento:</label>
+      <input type="text" name="formaPagamento">
+
+      <button type="submit">Agendar</button>
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById('form-agendamento');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const formData = new FormData(form);
+      const data = {};
+      formData.forEach((value, key) => data[key] = value);
+
+      const mensagem = `📋 Novo Agendamento%0A
+👤 Nome: ${data.nome}%0A
+🛠️ Serviço: ${data.servico}%0A
+📄 Quantidade: ${data.quantidade} páginas%0A
+📅 Data: ${data.data}%0A
+⏰ Horário: ${data.horario}%0A
+📞 Contato: ${data.contato}%0A
+💳 Forma de Pagamento: ${data.formaPagamento || "Não informado"}`;
+
+      // Coloque seu número do WhatsApp aqui no formato 55DDDNÚMERO
+      const numero = "5571999999999";
+      const url = `https://wa.me/${numero}?text=${encodeURIComponent(mensagem)}`;
+
+      window.open(url, '_blank');
+      form.reset();
+    });
+  </script>
+</body>
+</html>
